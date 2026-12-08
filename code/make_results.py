@@ -407,7 +407,8 @@ def main() -> None:
     ax.set_xlabel("MRR@10")
     ax.set_title(f"GermanQuAD: MRR@10 je Retriever (n = {n:,} Queries)".replace(",", "."))
     ax.grid(axis="x", alpha=0.3)
-    fig.text(0.5, 0.005, f"Balken: 95-%-Cluster-Bootstrap-CI (Cluster = Gold-Passage, B = {B_BOOT}, Seed {SEED}); x-Achse gekürzt",
+    boot = f"{B_BOOT:,}".replace(",", ".")  # German thousands separator; "B" is reserved for permutations (E46)
+    fig.text(0.5, 0.005, f"Balken: 95-%-Cluster-Bootstrap-CI (Cluster = Gold-Passage, {boot} Wiederholungen, Seed {SEED}); x-Achse gekürzt",
              ha="center", fontsize=8)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     # Save the same figure as vector PDF and as PNG.
