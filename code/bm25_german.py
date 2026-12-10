@@ -1,4 +1,4 @@
-"""BM25 baseline with German preprocessing on GermanQuAD (test) -- same corpus, qrels, parameters and ranking as scripts/run_bm25.py.
+"""BM25 baseline with German preprocessing on GermanQuAD (test) -- same corpus, qrels, parameters and ranking as run_bm25.py.
 
 Usage: python bm25_german.py [--out-dir output/bm25_de]
 Inputs: output/germanquad/{queries,docs,qrels}.normalized.jsonl
@@ -6,7 +6,7 @@ Outputs: output/bm25_de/{bm25_results.json,bm25_results.csv,per_query_ranks.csv}
 Difference to bm25_v2: tokens are stopword-filtered and Snowball-stemmed (pylib/german_text.py); queries and docs alike.
 
 Role in the experiment: second lexical baseline "BM25-de" (family F3: dense models vs. BM25-de; F4: BM25-de vs.
-BM25). Run after scripts/run_bm25.py, whose dataset paths and BM25 parameters are imported (``base``); k values and
+BM25). Run after run_bm25.py, whose dataset paths and BM25 parameters are imported (``base``); k values and
 relevance threshold come from pylib/retrieval_metrics.py, so both baselines differ only in preprocessing. compare_models.py and make_results.py read the
 outputs. Deviations from the bm25_v2 files: the JSON ``overview`` is a single dict (bm25_v2: list with one dict per
 dataset) and the JSON is written with ``ensure_ascii=False``.
@@ -20,7 +20,6 @@ import pandas as pd
 
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE / "pylib"))
-sys.path.insert(0, str(CODE / "scripts"))
 from local_dataset_io import load_jsonl  # noqa: E402
 from retrieval_metrics import (K_VALUES, RELEVANCE_THRESHOLD, best_gold_rank, build_gold, compute_metrics,  # noqa: E402
                                first_relevant_ranks)

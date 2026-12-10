@@ -12,7 +12,7 @@ Zellwerte stammen aus den Eingaben; das CI ist das 95-%-Cluster-Bootstrap-CI (B 
 des Mittelwerts.
 
 Role in the experiment (English summary): final reporting step. Upstream: embed_eval.py (per-model metrics and
-per-query ranks), scripts/run_bm25.py and bm25_german.py (BM25 ranks), compare_models.py (tests; imported here as
+per-query ranks), run_bm25.py and bm25_german.py (BM25 ranks), compare_models.py (tests; imported here as
 ``cm`` for MODELS, METRICS, load_ranks and BM25 paths; per-query metrics come from pylib/retrieval_metrics.py). No new
 test is computed here; the significance tables only re-format comparison_germanquad.json. Descriptive values of all
 eleven retrievers are taken from the stored metrics files (metrics_*.json, bm25_results.json) and cross-checked
@@ -29,13 +29,12 @@ import pandas as pd
 
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE / "pylib"))
-sys.path.insert(0, str(CODE / "scripts"))
 import compare_models as cm  # noqa: E402
 from embedders import REGISTRY  # noqa: E402
 from local_dataset_io import load_jsonl  # noqa: E402
 from retrieval_metrics import build_gold, reciprocal_rank_at_k, success_at_k  # noqa: E402
 from significance import B_BOOT, B_PERM, SEED, cluster_bootstrap_ci, make_clusters  # noqa: E402
-from run_bm25 import BM25_B, BM25_K1  # noqa: E402  (BM25 parameters have one source: scripts/run_bm25.py)
+from run_bm25 import BM25_B, BM25_K1  # noqa: E402  (BM25 parameters have one source: run_bm25.py)
 
 DS = cm.DS  # dataset name, shared with compare_models.py
 # Retriever key -> display name used in tables and figures; embedder names come from the registry (display_name).
@@ -240,7 +239,7 @@ def main() -> None:
             if "__len512" not in m:
                 notes.append(f"{m}: nicht vorhanden (übersprungen)")
     # The four BM25 inputs (ranks and stored metrics of both runs) with the command that creates each of them.
-    bm25_inputs = [(cm.BM25_CSV, "python scripts/run_bm25.py"), (cm.BM25_JSON, "python scripts/run_bm25.py"),
+    bm25_inputs = [(cm.BM25_CSV, "python run_bm25.py"), (cm.BM25_JSON, "python run_bm25.py"),
                    (cm.BM25_DE_CSV, "python bm25_german.py"), (cm.BM25_DE_JSON, "python bm25_german.py")]
     for path, command in bm25_inputs:
         if not path.exists():

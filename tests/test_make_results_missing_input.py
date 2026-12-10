@@ -21,8 +21,8 @@ def run_main_with_path(monkeypatch, tmp_path, attribute, path):
 
 
 @pytest.mark.parametrize("attribute, filename, command", [
-    ("BM25_CSV", "per_query_ranks.csv", "python scripts/run_bm25.py"),
-    ("BM25_JSON", "bm25_results.json", "python scripts/run_bm25.py"),
+    ("BM25_CSV", "per_query_ranks.csv", "python run_bm25.py"),
+    ("BM25_JSON", "bm25_results.json", "python run_bm25.py"),
     ("BM25_DE_CSV", "per_query_ranks.csv", "python bm25_german.py"),
     ("BM25_DE_JSON", "bm25_results.json", "python bm25_german.py")])
 def test_missing_bm25_input_exits_with_clear_message(monkeypatch, tmp_path, attribute, filename, command):

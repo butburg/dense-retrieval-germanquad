@@ -45,7 +45,7 @@
 <section id="retriever">
 <h2>Retriever<a class="headerlink" href="#retriever" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Baselines: BM25 (<code class="docutils literal notranslate"><span class="pre">code/scripts/run_bm25.py</span></code>, Ausgabe <code class="docutils literal notranslate"><span class="pre">code/output/bm25_v2/</span></code>) und BM25-de (<code class="docutils literal notranslate"><span class="pre">code/bm25_german.py</span></code>; Stoppwörter aus stopwordsiso, Snowball-Stemmer).</p></li>
+<li><p>Baselines: BM25 (<code class="docutils literal notranslate"><span class="pre">code/run_bm25.py</span></code>, Ausgabe <code class="docutils literal notranslate"><span class="pre">code/output/bm25_v2/</span></code>) und BM25-de (<code class="docutils literal notranslate"><span class="pre">code/bm25_german.py</span></code>; Stoppwörter aus stopwordsiso, Snowball-Stemmer).</p></li>
 <li><p>Embedding-Modelle (Dense Retrieval, Dokumentebene, Kosinus-Ähnlichkeit): intfloat/multilingual-e5-large, BAAI/bge-m3, Alibaba-NLP/gte-multilingual-base, jinaai/jina-embeddings-v3, OpenAI text-embedding-3-small, OpenAI text-embedding-3-large, Qwen/Qwen3-Embedding-0.6B, Snowflake/snowflake-arctic-embed-l-v2.0, jinaai/jina-embeddings-v2-base-de. Alle neun Modelle werden gleich behandelt. Modellspezifische Präfixe und Adapter folgen der Modellkarte und stehen in <code class="docutils literal notranslate"><span class="pre">code/pylib/embedders.py</span></code>.</p></li>
 </ul>
 </section>

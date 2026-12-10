@@ -12,7 +12,7 @@ Ausgabe: JSON mit p (roh, Holm), n_nonzero und Cluster-Bootstrap-CI (B_BOOT); je
 Sekundärmetriken (Success@k, MRR@k) werden nur deskriptiv in Tabellen berichtet (make_results.py).
 
 Role in the experiment (English summary): last computation step before the tables. Upstream: embed_eval.py (one
-per_query_germanquad.csv per model), scripts/run_bm25.py and bm25_german.py (per_query_ranks.csv). Downstream:
+per_query_germanquad.csv per model), run_bm25.py and bm25_german.py (per_query_ranks.csv). Downstream:
 make_results.py and notebook 05 read comparison_germanquad.json (tests/test_comparison_design.py checks it).
 Unit of analysis is the query, but queries sharing the same gold passage are not independent, so tests resample or
 sign-flip whole clusters (one cluster = all queries whose first sorted gold passage is the same). Ranks are over the

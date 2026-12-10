@@ -872,7 +872,7 @@ and number of queries per cluster.</p>
 <section id="module-pylib.german_text">
 <span id="german-text"></span><h2>german_text<a class="headerlink" href="#module-pylib.german_text" title="Link to this heading">¶</a></h2>
 <p>German text preprocessing for lexical retrieval (lowercase, tokenization, stopwords, Snowball stemming).</p>
-<p>Components: regex tokenizer <code class="docutils literal notranslate"><span class="pre">tokenize_de</span></code> (shared with the standard BM25 run <code class="docutils literal notranslate"><span class="pre">scripts/run_bm25.py</span></code>), the German stopword
+<p>Components: regex tokenizer <code class="docutils literal notranslate"><span class="pre">tokenize_de</span></code> (shared with the standard BM25 run <code class="docutils literal notranslate"><span class="pre">run_bm25.py</span></code>), the German stopword
 list of <code class="docutils literal notranslate"><span class="pre">stopwordsiso</span></code> (pip, version pinned via <code class="docutils literal notranslate"><span class="pre">importlib.metadata</span></code>, 620 entries), and the Snowball German
 stemmer of <code class="docutils literal notranslate"><span class="pre">snowballstemmer</span></code> (the reference implementation used by nltk’s <code class="docutils literal notranslate"><span class="pre">SnowballStemmer('german')</span></code>).
 Compound splitting is intentionally omitted: no reviewed decompounding library is available offline/via pip

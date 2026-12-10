@@ -6,7 +6,7 @@ Dieses Repository enthält Code, Notebooks, Tests und Ergebnisdateien eines Retr
 
 | Pfad | Inhalt |
 |---|---|
-| `code/` | Notebooks 01 bis 05, Harness-Skripte (`embed_eval.py`, `compare_models.py`, `make_results.py`, `token_lengths.py`), BM25 (`scripts/run_bm25.py`, `bm25_german.py`), Demo (`demo_query.py`), wiederverwendbare Logik in `code/pylib/`; Details in `code/README.md` |
+| `code/` | Notebooks 01 bis 05, Harness-Skripte (`embed_eval.py`, `compare_models.py`, `make_results.py`, `token_lengths.py`), BM25 (`run_bm25.py`, `bm25_german.py`), Demo (`demo_query.py`), wiederverwendbare Logik in `code/pylib/`; Details in `code/README.md` |
 | `code/output/harness/` | Ergebnisdateien der neun Modelle: Metriken und Per-Query-Ränge je Modell, alle Tests in `comparison_germanquad.json`, Tabellen und Abbildungen (`results/`) |
 | `code/output/bm25_de/` | BM25-de (Stoppwörter, Snowball-Stemming): Metriken und Per-Query-Ränge |
 | `code/output/germanquad/`, `code/output/bm25_v2/` | Normalisierte GermanQuAD-Daten (Queries, Passagen, Qrels) und BM25-Ergebnisse |
@@ -36,7 +36,7 @@ Die Läufe lassen sich auch einzeln über die Skripte starten (im Ordner `code/`
 ```bash
 python embed_eval.py --dataset-dir output/germanquad --model <e5-large|bge-m3|gte-multilingual-base|jina-v3|openai-3-small|openai-3-large|qwen3-embedding-0.6b|arctic-embed-l-v2|jina-v2-base-de>
 python embed_eval.py --dataset-dir output/germanquad --model bge-m3 --max-seq-length 512   # Sensitivität
-python scripts/run_bm25.py && python bm25_german.py   # BM25 und BM25-de
+python run_bm25.py && python bm25_german.py   # BM25 und BM25-de
 python compare_models.py                 # alle 55 Tests in 4 Familien
 python make_results.py                   # Tabellen und Abbildungen
 ```

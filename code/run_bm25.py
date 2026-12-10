@@ -1,6 +1,6 @@
 """BM25 baseline (same logic as code/03_bm25_retrieval_poc.ipynb) on normalized datasets.
 
-Usage: python code/scripts/run_bm25.py [--out-dir code/output/bm25_v2]
+Usage: python code/run_bm25.py [--out-dir code/output/bm25_v2]
 Inputs: code/output/germanquad/{queries,docs,qrels}.normalized.jsonl
 Outputs: <out-dir>/{bm25_results.csv,bm25_results.json,per_query_ranks.csv}.
 per_query_ranks.csv holds the full-ranking rank of the best-ranked gold doc per query
@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 from rank_bm25 import BM25Okapi
 
-CODE = Path(__file__).resolve().parents[1]
+CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE / "pylib"))
 from german_text import TOKEN_PATTERN, tokenize_de  # noqa: E402
 from local_dataset_io import doc_text, load_jsonl  # noqa: E402

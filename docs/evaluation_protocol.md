@@ -7,7 +7,7 @@ Dieses Dokument beschreibt Datensatz, Retriever, Metriken und statistische Tests
 - Quellen: `mteb/germanquad-retrieval` (Revision 9af36714ebd9bba5235c4b9862779adaddbfae52; corpus, queries) und `mteb/germanquad-retrieval-qrels` (Revision ed232776ce5d736028c1da18e81ab7048969f369; Split test), geladen über `code/01_dataset_download.ipynb`.
 
 ## Retriever
-- Baselines: BM25 (`code/scripts/run_bm25.py`, Ausgabe `code/output/bm25_v2/`) und BM25-de (`code/bm25_german.py`; Stoppwörter aus stopwordsiso, Snowball-Stemmer).
+- Baselines: BM25 (`code/run_bm25.py`, Ausgabe `code/output/bm25_v2/`) und BM25-de (`code/bm25_german.py`; Stoppwörter aus stopwordsiso, Snowball-Stemmer).
 - Embedding-Modelle (Dense Retrieval, Dokumentebene, Kosinus-Ähnlichkeit): intfloat/multilingual-e5-large, BAAI/bge-m3, Alibaba-NLP/gte-multilingual-base, jinaai/jina-embeddings-v3, OpenAI text-embedding-3-small, OpenAI text-embedding-3-large, Qwen/Qwen3-Embedding-0.6B, Snowflake/snowflake-arctic-embed-l-v2.0, jinaai/jina-embeddings-v2-base-de. Alle neun Modelle werden gleich behandelt. Modellspezifische Präfixe und Adapter folgen der Modellkarte und stehen in `code/pylib/embedders.py`.
 
 ## Metriken

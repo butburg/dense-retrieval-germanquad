@@ -8,7 +8,7 @@ Nutzung (im Ordner code/):
   python demo_query.py --warm-cache                            # Dokumentvektoren einmalig berechnen und cachen
 Eingaben: {docs,queries,qrels}.normalized.jsonl in --dataset-dir (Default output/germanquad).
 Ausgaben: Terminal; geschrieben wird nur der Embedding-Cache output/harness/cache/.
-BM25, BM25-de und Embedding-Logik stammen aus scripts/run_bm25.py, pylib/german_text.py, embed_eval.py und
+BM25, BM25-de und Embedding-Logik stammen aus run_bm25.py, pylib/german_text.py, embed_eval.py und
 pylib/embedders.py.
 
 Role in the experiment: presentation tool, independent of the evaluation. It shows for one query (a dataset query by
@@ -36,7 +36,6 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE / "pylib"))
-sys.path.insert(0, str(CODE / "scripts"))
 sys.path.insert(0, str(CODE))
 
 OPEN_MODELS = ("e5-large", "bge-m3", "gte-multilingual-base", "jina-v3")  # local models allowed in the demo (no API key)
@@ -183,7 +182,7 @@ def load_dataset(dataset_dir: Path):
 
 
 def build_bm25(doc_ids: list[str], docs_by_id: dict, variant: str = "BM25"):
-    """BM25 index of one lexical variant with the parameters of scripts/run_bm25.py.
+    """BM25 index of one lexical variant with the parameters of run_bm25.py.
 
     Args:
         doc_ids: Document IDs in index order, e.g. ``["c1", "c2"]``.

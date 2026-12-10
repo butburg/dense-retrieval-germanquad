@@ -65,7 +65,7 @@ def test_empty_queries_give_zero_metrics():
 def test_run_bm25_metrics_match_compute_metrics(tmp_path, monkeypatch):
     """run_bm25.evaluate liefert dieselben Metriken wie compute_metrics auf den Top-k-Listen."""
     import json
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code" / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
     import run_bm25
     rows = {"queries": [{"query_id": "q1", "query_text": "Katze Maus"}, {"query_id": "q2", "query_text": "Hund Ball"},
                         {"query_id": "q3", "query_text": "Vogel"}],

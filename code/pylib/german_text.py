@@ -1,6 +1,6 @@
 """German text preprocessing for lexical retrieval (lowercase, tokenization, stopwords, Snowball stemming).
 
-Components: regex tokenizer ``tokenize_de`` (shared with the standard BM25 run ``scripts/run_bm25.py``), the German stopword
+Components: regex tokenizer ``tokenize_de`` (shared with the standard BM25 run ``run_bm25.py``), the German stopword
 list of ``stopwordsiso`` (pip, version pinned via ``importlib.metadata``, 620 entries), and the Snowball German
 stemmer of ``snowballstemmer`` (the reference implementation used by nltk's ``SnowballStemmer('german')``).
 Compound splitting is intentionally omitted: no reviewed decompounding library is available offline/via pip

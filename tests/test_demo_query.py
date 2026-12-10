@@ -8,7 +8,6 @@ import pytest
 CODE = Path(__file__).resolve().parents[1] / "code"
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE / "pylib"))
-sys.path.insert(0, str(CODE / "scripts"))
 
 DS = CODE / "output" / "germanquad"
 BM25_CSV = CODE / "output" / "bm25_v2" / "per_query_ranks.csv"
@@ -67,8 +66,8 @@ def test_unknown_lexical_variant_is_rejected(data):
 def test_bm25_index_has_single_definition():
     """Index construction (parameters) lives in run_bm25.build_index; demo and bm25_german only call it."""
     counts = {name: (CODE / name).read_text(encoding="utf-8").count("BM25Okapi(")
-              for name in ("scripts/run_bm25.py", "bm25_german.py", "demo_query.py")}
-    assert counts == {"scripts/run_bm25.py": 1, "bm25_german.py": 0, "demo_query.py": 0}
+              for name in ("run_bm25.py", "bm25_german.py", "demo_query.py")}
+    assert counts == {"run_bm25.py": 1, "bm25_german.py": 0, "demo_query.py": 0}
 
 
 @pytest.mark.parametrize("model", ["e5-large", "bge-m3"])

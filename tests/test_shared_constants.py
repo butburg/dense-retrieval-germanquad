@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1] / "code"
-for sub_dir in (CODE, CODE / "pylib", CODE / "scripts"):
+for sub_dir in (CODE, CODE / "pylib"):
     sys.path.insert(0, str(sub_dir))
 import bm25_german  # noqa: E402
 import embed_eval  # noqa: E402
@@ -144,12 +144,12 @@ def test_best_gold_rank_first_gold_or_none():
 def test_best_gold_rank_defined_only_in_retrieval_metrics():
     assert not hasattr(run_bm25, "best_gold_rank") or run_bm25.best_gold_rank is retrieval_metrics.best_gold_rank
     counts = {name: (CODE / name).read_text(encoding="utf-8").count("def best_gold_rank(")
-              for name in ("pylib/retrieval_metrics.py", "scripts/run_bm25.py", "bm25_german.py", "demo_query.py")}
-    assert counts == {"pylib/retrieval_metrics.py": 1, "scripts/run_bm25.py": 0, "bm25_german.py": 0,
+              for name in ("pylib/retrieval_metrics.py", "run_bm25.py", "bm25_german.py", "demo_query.py")}
+    assert counts == {"pylib/retrieval_metrics.py": 1, "run_bm25.py": 0, "bm25_german.py": 0,
                       "demo_query.py": 0}
 
 
 def test_bm25_sort_key_defined_only_in_run_bm25():
     counts = {name: (CODE / name).read_text(encoding="utf-8").count("key=lambda it: (-")
-              for name in ("scripts/run_bm25.py", "bm25_german.py", "demo_query.py")}
-    assert counts == {"scripts/run_bm25.py": 1, "bm25_german.py": 0, "demo_query.py": 0}
+              for name in ("run_bm25.py", "bm25_german.py", "demo_query.py")}
+    assert counts == {"run_bm25.py": 1, "bm25_german.py": 0, "demo_query.py": 0}
